@@ -7,7 +7,7 @@ class Particle():
     def __init__(self, pos=(0, 0), size=15, life=1000):
         self.pos = pos
         self.size = size
-        self.color = pygame.Color(0, 255, 0)
+        self.color = pygame.Color(0, 0, 255)
         self.age = 0 # in milliseconds
         self.life = life # in milliseconds
         self.dead = False
@@ -56,7 +56,7 @@ class ParticleTrail():
     def _update_pos(self):
         x, y = self.pos
         y += self.size
-        self.pos = (x, y)
+        self.pos = (-x, -y)
 
     def draw(self, surface):
         for particle in self.particles:
@@ -88,7 +88,7 @@ class Rain():
         for count in range(self.birth_rate):
             screen_width = self.screen_res[0]
             x = random.randrange(0, screen_width, self.particle_size)
-            pos = (x, 0)
+            pos = (x, 100)
             life = random.randrange(500, 3000) #1000 = 1 second
             trail = ParticleTrail(pos, self.particle_size, life)
             self.trails.insert(0, trail)
@@ -102,7 +102,7 @@ def main():
     pygame.display.set_caption("Congratulations")
     clock = pygame.time.Clock()
     dt = 0
-    resolution = (800, 600)
+    resolution = (1000, 400)
     screen = pygame.display.set_mode(resolution)
     rain = Rain(resolution)
     running = True
