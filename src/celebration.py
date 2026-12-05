@@ -87,8 +87,10 @@ class Rain():
     def _birth_new_trails(self):
         for count in range(self.birth_rate):
             screen_width = self.screen_res[0]
+            screen_height = self.screen_res[0]
             x = random.randrange(0, screen_width, self.particle_size)
-            pos = (x, 100)
+            y = random.randrange(0, screen_height, self.particle_size)
+            pos = (x, y)
             life = random.randrange(500, 3000) #1000 = 1 second
             trail = ParticleTrail(pos, self.particle_size, life)
             self.trails.insert(0, trail)
