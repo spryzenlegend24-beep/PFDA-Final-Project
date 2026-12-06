@@ -34,7 +34,7 @@ class Particle():
         surface.blit(self.surface, self.pos)
 
 
-class ParticleTrail():
+class ParticleBurst():
 
     def __init__(self, pos, size, life):
         self.pos = pos
@@ -67,7 +67,6 @@ class ParticleTrail():
             particle.draw(surface)
 
 
-
 class Firework():
 
     def __init__(self, screen_res):
@@ -98,12 +97,14 @@ class Firework():
             y = random.randrange(0, screen_height, self.particle_size)
             pos = (x, y)
             life = random.randrange(500, 3000) #1000 = 1 second
-            trail = ParticleTrail(pos, self.particle_size, life)
+            trail = ParticleBurst(pos, self.particle_size, life)
             self.trails.insert(0, trail)
 
     def draw(self, surface):
         for trail in self.trails:
             trail.draw(surface)
+
+        
 
 def main():
     pygame.init()
@@ -112,7 +113,7 @@ def main():
     dt = 0
     resolution = (1000, 400)
     screen = pygame.display.set_mode(resolution)
-    rain = Firework(resolution)
+    firework = Firework(resolution)
     running = True
     while running:
         # Event Loop
@@ -129,11 +130,11 @@ def main():
                         color = random.randrange(0, 255)
                         Particle.append(Particle(space_x, space_y, color))
         # Game Logic
-        rain.update(dt)
+        firework.update(dt)
         # Render & Display
         black = pygame.Color(0, 0, 0)
         screen.fill(black)
-        rain.draw(screen)
+        firework.draw(screen)
         pygame.display.flip()
         dt = clock.tick(12)
     pygame.quit()
