@@ -1,12 +1,14 @@
 import random
 import pygame
+import math
 
 
 class Particle():
 
-    def __init__(self, pos=(0, 0), size=8, life=1000):
+    def __init__(self, pos=(0, 0), size=8, life=1000, radius=(3.0, 3.0)):
         self.pos = pos
         self.size = size
+        self.radius = radius
         self.color = pygame.Color(0, 0, 255)
         self.age = 0 # in milliseconds
         self.life = life # in milliseconds
@@ -18,7 +20,7 @@ class Particle():
         self.age += dt
         if self.age > self.life:
             self.dead = True
-        self.alpha = 255 * (1 - (self.age / self.life))
+        self.alpha = 200 * (1 - (self.age / self.life))
 
     def update_surface(self):
         surf = pygame.Surface((self.size, self.size))
@@ -39,7 +41,7 @@ class ParticleTrail():
         self.size = size
         self.life = life
         self.particles = []
-
+        
     def update(self, dt):
         particle = Particle(self.pos, size = self.size, life=self.life)
         self.particles.insert(0, particle)
@@ -56,13 +58,17 @@ class ParticleTrail():
     def _update_pos(self):
         x, y = self.pos
         y -= self.size
+       
+        x -= self.size
         self.pos = (x, y)
 
     def draw(self, surface):
         for particle in self.particles:
             particle.draw(surface)
 
-class Rain():
+
+
+class Firework():
 
     def __init__(self, screen_res):
         self.screen_res = screen_res
@@ -106,13 +112,22 @@ def main():
     dt = 0
     resolution = (1000, 400)
     screen = pygame.display.set_mode(resolution)
-    rain = Rain(resolution)
+    rain = Firework(resolution)
     running = True
     while running:
         # Event Loop
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+        # A random colored firework appears when space bar is clicked
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_SPACE:
+
+                    for i in range(24):
+                        space_x = random.randrange(resolution, resolution)
+                        space_y = random.randrange(0, 200)
+                        color = random.randrange(0, 255)
+                        Particle.append(Particle(space_x, space_y, color))
         # Game Logic
         rain.update(dt)
         # Render & Display
