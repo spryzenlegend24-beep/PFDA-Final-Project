@@ -4,7 +4,7 @@ import pygame
 
 class Particle():
 
-    def __init__(self, pos=(0, 0), size=15, life=1000):
+    def __init__(self, pos=(0, 0), size=8, life=1000):
         self.pos = pos
         self.size = size
         self.color = pygame.Color(0, 0, 255)
@@ -21,7 +21,7 @@ class Particle():
         self.alpha = 255 * (1 - (self.age / self.life))
 
     def update_surface(self):
-        surf = pygame.Surface((self.size*0.8, self.size*0.8))
+        surf = pygame.Surface((self.size, self.size))
         surf.fill(self.color)
         return surf
 
@@ -55,8 +55,8 @@ class ParticleTrail():
 
     def _update_pos(self):
         x, y = self.pos
-        y += self.size
-        self.pos = (-x, -y)
+        y -= self.size
+        self.pos = (x, y)
 
     def draw(self, surface):
         for particle in self.particles:
