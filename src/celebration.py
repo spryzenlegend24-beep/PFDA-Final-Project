@@ -5,10 +5,13 @@ import math
 
 class Particle():
 
-    def __init__(self, pos=(0, 0), size=8, life=1000, radius=(3.0, 3.0)):
-        self.pos = pos
+    def __init__(self, x, y, size=8, life=1000, radius=(3.0, 3.0)):
+        self.x = x
+        self.y = y
         self.size = size
         self.radius = radius
+        self.angle = random.uniform(0, 2 * math.pi)
+        self.speed = random.uniform(0.5, 1.5)
         self.color = pygame.Color(0, 0, 255)
         self.age = 0 # in milliseconds
         self.life = life # in milliseconds
@@ -17,7 +20,12 @@ class Particle():
         self.surface = self.update_surface()
 
     def update(self, dt):
+        self.angle += 0.02
+        self.d_xy += math.cos(self.angle) * self.speed
+        self.d_xy += math.sin(self.angle) * self.speed
+        self.xy = self.d_xy
         self.age += dt
+        self.angle += 0.02
         if self.age > self.life:
             self.dead = True
         self.alpha = 200 * (1 - (self.age / self.life))
@@ -40,6 +48,8 @@ class ParticleBurst():
         self.pos = pos
         self.size = size
         self.life = life
+        self.angle = random.uniform(0, 2 * math.pi)
+        self.speed = random.uniform(0.5, 1.5)
         self.particles = []
         
     def update(self, dt):
