@@ -12,6 +12,7 @@ class FireworkRocket:
         self.x = random.randint(100, 800)
         self.y = 1000
         self.vy = random.uniform(-14, -24)
+        self.color = (random.randrange(0, 255), random.randrange(0, 255), random.randrange(0, 255))
     
 
 
