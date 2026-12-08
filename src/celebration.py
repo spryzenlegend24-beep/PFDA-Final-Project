@@ -103,13 +103,13 @@ def main():
 
     pygame.init()
     pygame.font.init()
-    text_font = pygame.font.SysFont("Arial", 80)
+    text_font = pygame.font.SysFont("Arial", 80, bold = True)
 
     pygame.font.init()
     def draw_text(text, font, text_col, x, y): 
         img = font.render(text, True, text_col)
         screen.blit(img, (x, y)) 
-    pygame.display.set_caption("Congratulations!")
+    pygame.display.set_caption("You did it!")
     clock = pygame.time.Clock()
     dt = 0
     resolution = (1000, 400)
@@ -120,7 +120,8 @@ def main():
         # Event Loop
         for event in pygame.event.get():
             if event.type == pygame.MOUSEBUTTONDOWN:
-                print("mouse down")
+                color = (random.randrange(0, 255), random.randrange(0, 255), random.randrange(0, 255))  
+                print(color)  
             if event.type == pygame.QUIT:
                 running = False
             
@@ -128,9 +129,11 @@ def main():
         # Game Logic
         rocket.update(dt)
         # Render & Display
-        black = pygame.Color(0, 0, 0)
-        screen.fill(black)
-        draw_text("Congratulations!", text_font, (255, 255, 255), 250, 150)
+        night = pygame.Color(0, 0, 30)
+        screen.fill(night)
+        color = (255, 255, 255)
+        
+        draw_text("Congratulations!", text_font, color, 250, 150)
         rocket.draw(screen)
         pygame.display.flip()
         dt = clock.tick(8)
