@@ -112,32 +112,30 @@ def main():
     pygame.display.set_caption("You did it!")
     clock = pygame.time.Clock()
     dt = 0
-    resolution = (1000, 400)
+    resolution = (1000, 750)
     screen = pygame.display.set_mode(resolution)
     rocket = Firework(resolution)
+    color = (255, 255, 255)
     running = True
     while running:
         # Event Loop
         for event in pygame.event.get():
             if event.type == pygame.MOUSEBUTTONDOWN:
-                color = (random.randrange(0, 255), random.randrange(0, 255), random.randrange(0, 255))  
+                
+                color = (random.randrange(0, 255), random.randrange(100, 200), random.randrange(25, 255)) 
                 print(color)  
             if event.type == pygame.QUIT:
                 running = False
             
-
         # Game Logic
         rocket.update(dt)
         # Render & Display
         night = pygame.Color(0, 0, 30)
         screen.fill(night)
-        color = (255, 255, 255)
-        
         draw_text("Congratulations!", text_font, color, 250, 150)
         rocket.draw(screen)
         pygame.display.flip()
-        dt = clock.tick(8)
-          
+        dt = clock.tick(8)      
     pygame.quit()
 
 if __name__ == "__main__":
