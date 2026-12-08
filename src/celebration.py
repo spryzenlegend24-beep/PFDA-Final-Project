@@ -55,6 +55,7 @@ class ParticleTrail():
 
     def _update_pos(self):
         x, y = self.pos
+        x += self.size
         y -= self.size
         self.pos = (x, y)
 
@@ -116,23 +117,31 @@ def main():
     screen = pygame.display.set_mode(resolution)
     rocket = Firework(resolution)
     color = (255, 255, 255)
+    sky_color = pygame.Color(0, 0, 30)
     running = True
     while running:
         # Event Loop
         for event in pygame.event.get():
             if event.type == pygame.MOUSEBUTTONDOWN:
-                
                 color = (random.randrange(0, 255), random.randrange(100, 200), random.randrange(25, 255)) 
-                print(color)  
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_a:
+                    sky_color = (0, 0, 150)
+                    print("Set time to day.")
+                if event.key == pygame.K_b:
+                    sky_color = (249, 115, 22)
+                    print("Set time to evening.")
+                if event.key == pygame.K_c:
+                    sky_color = (0, 0, 30)
+                    print("Set time to night.")       
             if event.type == pygame.QUIT:
                 running = False
             
         # Game Logic
         rocket.update(dt)
         # Render & Display
-        night = pygame.Color(0, 0, 30)
-        screen.fill(night)
-        draw_text("Congratulations!", text_font, color, 250, 150)
+        screen.fill(sky_color)
+        draw_text("Congratulations!", text_font, color, 235, 300)
         rocket.draw(screen)
         pygame.display.flip()
         dt = clock.tick(8)      
