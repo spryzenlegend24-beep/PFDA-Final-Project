@@ -7,7 +7,7 @@ class Particle():
     def __init__(self, pos=(0, 0), size = 3, life=1000):
         self.pos = pos
         self.size = size
-        self.color = pygame.Color(0, 0, 255)
+        self.color = pygame.Color(random.randrange(0, 255), random.randrange(0, 255), random.randrange(0, 255))
         self.age = 0 # in milliseconds
         self.life = life # in milliseconds
         self.dead = False
@@ -91,7 +91,7 @@ class Firework():
             x = random.randrange(0, screen_width, self.particle_size)
             y = random.randrange(0, screen_height, self.particle_size)
             pos = (x, y)
-            life = random.randrange(500, 3000) #1000 = 1 second
+            life = random.randrange(500, 1000) #1000 = 1 second
             trail = ParticleTrail(pos, self.particle_size, life)
             self.trails.insert(0, trail)
 
@@ -100,8 +100,16 @@ class Firework():
             trail.draw(surface)
 
 def main():
+
     pygame.init()
-    pygame.display.set_caption("Congratulations")
+    pygame.font.init()
+    text_font = pygame.font.SysFont("Arial", 80)
+
+    pygame.font.init()
+    def draw_text(text, font, text_col, x, y): 
+        img = font.render(text, True, text_col)
+        screen.blit(img, (x, y)) 
+    pygame.display.set_caption("Congratulations!")
     clock = pygame.time.Clock()
     dt = 0
     resolution = (1000, 400)
@@ -118,10 +126,11 @@ def main():
         # Render & Display
         black = pygame.Color(0, 0, 0)
         screen.fill(black)
+        draw_text("Congratulations!", text_font, (255, 255, 255), 200, 150)
         rocket.draw(screen)
-        
         pygame.display.flip()
-        dt = clock.tick(12)
+        dt = clock.tick(8)
+          
     pygame.quit()
 
 if __name__ == "__main__":
