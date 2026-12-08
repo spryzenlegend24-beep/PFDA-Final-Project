@@ -110,15 +110,16 @@ def main():
         screen.blit(img, (x, y))
     resolution = (1000, 750)
     screen = pygame.display.set_mode(resolution)     
-    sun_xy = (500, 0)
-    sun_color = (255, 223, 34)
     pygame.display.set_caption("You did it!")
     clock = pygame.time.Clock()
     dt = 0
     rocket = Firework(resolution)
+    sun_xy = (165, 50)
+    sun_color = (255, 239, 194)
     color = (255, 255, 255)
     sky_color = pygame.Color(0, 0, 30)
-
+    ground_col = (0, 50, 0)
+    ground_xy = (0, 600, 1000, 300)
     running = True
     while running:
         # Event Loop
@@ -129,12 +130,21 @@ def main():
                 # changes background colors
                 if event.key == pygame.K_a:
                     sky_color = (0, 0, 150)
+                    sun_xy = (125, 100)
+                    sun_color = (255, 223, 34) 
+                    ground_col = (0, 175, 0)
                     print("Set time to day.")
                 if event.key == pygame.K_b:
                     sky_color = (249, 115, 22)
+                    sun_xy = (950, 100)
+                    sun_color = (233, 33, 0)
+                    ground_col = (0, 150, 0) 
                     print("Set time to evening.")
                 if event.key == pygame.K_c:
                     sky_color = (0, 0, 30)
+                    sun_xy = (165, 50)
+                    sun_color = (255, 239, 194)
+                    ground_col = (0, 50, 0) 
                     print("Set time to night.")       
             if event.type == pygame.QUIT:
                 running = False
@@ -146,6 +156,7 @@ def main():
         rocket.draw(screen)
         draw_text("Congratulations!", text_font, color, 235, 300)
         pygame.draw.circle(screen, sun_color, sun_xy, radius = 100, width = 0 )
+        pygame.draw.rect(screen, ground_col, ground_xy, width = 0, border_radius = 0)
         pygame.display.flip()
         dt = clock.tick(8)      
     pygame.quit()
