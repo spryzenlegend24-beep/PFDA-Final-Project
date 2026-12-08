@@ -147,8 +147,7 @@ def main():
                     ground_col = (0, 50, 0) 
                     print("Set time to night.")       
             if event.type == pygame.QUIT:
-                running = False
-            
+                running = False     
         # Game Logic
         rocket.update(dt)
         # Render & Display
