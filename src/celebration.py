@@ -105,19 +105,20 @@ def main():
     pygame.init()
     pygame.font.init()
     text_font = pygame.font.SysFont("Arial", 80, bold = True)
-
-    pygame.font.init()
     def draw_text(text, font, text_col, x, y): 
         img = font.render(text, True, text_col)
-        screen.blit(img, (x, y)) 
+        screen.blit(img, (x, y))
+    resolution = (1000, 750)
+    screen = pygame.display.set_mode(resolution)     
+    sun_xy = (500, 0)
+    sun_color = (255, 223, 34)
     pygame.display.set_caption("You did it!")
     clock = pygame.time.Clock()
     dt = 0
-    resolution = (1000, 750)
-    screen = pygame.display.set_mode(resolution)
     rocket = Firework(resolution)
     color = (255, 255, 255)
     sky_color = pygame.Color(0, 0, 30)
+
     running = True
     while running:
         # Event Loop
@@ -125,6 +126,7 @@ def main():
             if event.type == pygame.MOUSEBUTTONDOWN:
                 color = (random.randrange(0, 255), random.randrange(100, 200), random.randrange(25, 255)) 
             if event.type == pygame.KEYDOWN:
+                # changes background colors
                 if event.key == pygame.K_a:
                     sky_color = (0, 0, 150)
                     print("Set time to day.")
@@ -141,8 +143,9 @@ def main():
         rocket.update(dt)
         # Render & Display
         screen.fill(sky_color)
-        draw_text("Congratulations!", text_font, color, 235, 300)
         rocket.draw(screen)
+        draw_text("Congratulations!", text_font, color, 235, 300)
+        pygame.draw.circle(screen, sun_color, sun_xy, radius = 100, width = 0 )
         pygame.display.flip()
         dt = clock.tick(8)      
     pygame.quit()
