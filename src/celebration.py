@@ -36,6 +36,8 @@ class ParticleTrail():
 
     def __init__(self, pos, size, life):
         self.pos = pos
+        self.dx = random.uniform(-50, 50)
+        self.dy = random.uniform(-50, 50)
         self.size = size
         self.life = life
         self.particles = []
@@ -55,9 +57,8 @@ class ParticleTrail():
 
     def _update_pos(self):
         x, y = self.pos
-        x += self.size
-        y -= self.size
-        self.pos = (x, y)
+        
+        self.pos = (self.dx + x, self.dy + y)
 
     def draw(self, surface):
         for particle in self.particles:
@@ -157,7 +158,7 @@ def main():
         pygame.draw.circle(screen, sun_color, sun_xy, radius = 100, width = 0 )
         pygame.draw.rect(screen, ground_col, ground_xy, width = 0, border_radius = 0)
         pygame.display.flip()
-        dt = clock.tick(8)      
+        dt = clock.tick(30)      
     pygame.quit()
 
 if __name__ == "__main__":
