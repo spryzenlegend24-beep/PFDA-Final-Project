@@ -119,14 +119,18 @@ def main():
     while running:
         # Event Loop
         for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                print("mouse down")
             if event.type == pygame.QUIT:
                 running = False
+            
+
         # Game Logic
         rocket.update(dt)
         # Render & Display
         black = pygame.Color(0, 0, 0)
         screen.fill(black)
-        draw_text("Congratulations!", text_font, (255, 255, 255), 200, 150)
+        draw_text("Congratulations!", text_font, (255, 255, 255), 250, 150)
         rocket.draw(screen)
         pygame.display.flip()
         dt = clock.tick(8)
